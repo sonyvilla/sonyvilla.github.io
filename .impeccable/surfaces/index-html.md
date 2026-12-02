@@ -36,9 +36,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Real photos and clips (user supplied): night pool leads the first viewport (phone); on desktop the frame is a trio of night shots (gazebo, pool, path). Uses carry bedroom, poolside seating at night, dusk deck. The villa section holds three photos and a strip of five silent H.264 clips (hall, kitchen, bedroom, lawn and gazebo, pool) that play only while on screen; tap, Space or Enter pauses. WhatsApp draft uses the owner's format (date, guests, type of guest).
 
+- Inside route (owner): from the main entrance follow the internal roads to the turn point 21.121303, 78.770584, turn left, straight about 180 m to the villa. The map draws it solid on the mapped layout roads (latest OSM, 2 Dec 2026), no dashed stretch; the car still enters NH 53 from the right (Nagpur is east), as the owner confirmed.
+
 ## Unresolved
 
 - Hindi and Marathi copy needs a native speaker's check.
 - Capacity; check-in/out times; house rules.
-- Turns inside Ambika Farms 2 from the main entrance to the villa (owner can send pins to replace the dashed line).
 - Custom domain later (sonyvilla.in was free on 2 Dec 2026).

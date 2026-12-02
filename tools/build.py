@@ -128,7 +128,7 @@ def route_map(s):
             f'<g class="roads">{roads}</g>'
             f'<path class="route-all" d="{m["route"]}"/>'
             f'<path class="route-done" d="{m["route"]}" pathLength="1"/>'
-            f'<path class="route-inner" d="{m["inner"]}"/>'
+            + (f'<path class="route-inner" d="{m["inner"]}"/>' if m.get("inner") else '') +
             f'<path class="route-motion" d="{m["motion"]}" data-outer="{m["outerFrac"]}"/>'
             f'</svg>{turns}'
             f'<span class="villa-pin" style="left:{100 * vx / W:.2f}%;top:{100 * vy / H:.2f}%"></span>'
@@ -204,7 +204,7 @@ def build():
     og = os.path.join(OUT, "assets", "img", "og.jpg")
     og_tag = f'<meta property="og:image" content="{BASE}/assets/img/og.jpg">' if os.path.exists(og) else ""
     mp = os.path.join(SRC, "map", "map.json")
-    turn_at = [t["at"] for t in json.loads(read(mp))["turns"]] if os.path.exists(mp) else [0, 0, 0]
+    turn_at = [t["at"] for t in json.loads(read(mp))["turns"]] if os.path.exists(mp) else [0, 0, 0, 1]
     for code, _, path in LANGS:
         s = json.loads(read(SRC, "strings", f"{code}.json"))
         url = BASE + path
@@ -221,7 +221,7 @@ def build():
             "@chooser": chooser(*strands) if code == "en" else "",
             "@map": route_map(s),
             "@nav_icon": icon("navigate", "i-nav"), "@replay_icon": icon("replay", "i-replay"),
-            "@t1": str(turn_at[0]), "@t2": str(turn_at[1]),
+            "@t1": str(turn_at[0]), "@t2": str(turn_at[1]), "@t3": str(turn_at[2]),
         }
 
         def sub(m):

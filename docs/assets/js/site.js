@@ -109,12 +109,15 @@
     var len = path.getTotalLength();
     var stops = steps.map(function (li) { return parseFloat(li.getAttribute('data-at')) || 0; });
     // Time plan: each stretch gets its own duration, with a short pause at every turn.
-    var legs = [2600, 3000, 1800];
+    // Each stretch gets time in proportion to its length (within bounds), with a pause at every turn.
+    var marks = stops.slice();
+    if (marks[marks.length - 1] < 1) marks.push(1);
     var pause = 450;
     var plan = [], t0 = 0;
-    for (var i = 0; i < legs.length; i++) {
-      plan.push({ start: t0, end: t0 + legs[i], from: stops[i], to: stops[i + 1] });
-      t0 += legs[i] + pause;
+    for (var i = 0; i < marks.length - 1; i++) {
+      var leg = Math.max(900, Math.min(3000, 600 + 5200 * (marks[i + 1] - marks[i])));
+      plan.push({ start: t0, end: t0 + leg, from: marks[i], to: marks[i + 1] });
+      t0 += leg + pause;
     }
     var duration = t0 - pause;
     var ease = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
