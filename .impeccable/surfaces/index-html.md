@@ -34,9 +34,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Facilities section (user request): the owner's 12 facilities in three groups (pool and outdoors, indoors, comforts), cream line icons, wire dividers; overnight stay copy says family or group.
 
+- Real photos and clips (user supplied): night pool leads the first viewport (phone); on desktop the frame is a trio of night shots (gazebo, pool, path). Uses carry bedroom, poolside seating at night, dusk deck. The villa section holds three photos and a strip of five silent H.264 clips (hall, kitchen, bedroom, lawn and gazebo, pool) that play only while on screen; tap, Space or Enter pauses. WhatsApp draft uses the owner's format (date, guests, type of guest).
+
 ## Unresolved
 
-- Real photos (pool, pool at night, bedrooms, a party setup, a shoot).
 - Hindi and Marathi copy needs a native speaker's check.
 - Capacity; check-in/out times; house rules.
 - Turns inside Ambika Farms 2 from the main entrance to the villa (owner can send pins to replace the dashed line).

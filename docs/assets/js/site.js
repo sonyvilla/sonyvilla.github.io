@@ -176,6 +176,26 @@
     }
   }
 
+  // Video strip: play a clip only while it is on screen; tap, Space or Enter pauses or resumes it.
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
+  if (clips.length && !reduce && 'IntersectionObserver' in window) {
+    var toggle = function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); v.dataset.user = ''; } else { v.pause(); v.dataset.user = 'paused'; } };
+    clips.forEach(function (v) {
+      v.removeAttribute('controls');
+      v.tabIndex = 0;
+      v.addEventListener('click', function () { toggle(v); });
+      v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(v); } });
+    });
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && v.dataset.user !== 'paused') { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!e.isIntersecting) v.pause();
+      });
+    }, { threshold: 0.6 });
+    clips.forEach(function (v) { vio.observe(v); });
+  }
+
   // Phone dock: show it only while none of the page's own booking buttons, or the footer, are on screen.
   var dock = document.querySelector('.dock');
   if (!dock || !('IntersectionObserver' in window)) return;

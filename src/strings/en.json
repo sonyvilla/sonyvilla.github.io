@@ -10,7 +10,7 @@
   "sub": "Ambika 2",
   "line": "A private 3BHK villa with its own swimming pool at Ambika Farms 2, Bazargaon, Nagpur. Book it for a night, a party or a shoot.",
   "wa": "WhatsApp to book",
-  "wa_text": "Hi! I'd like to book Sony Villa Ambika 2.\nDate:\nNumber of guests:\nPlan (stay / party / shoot):",
+  "wa_text": "Hi! I'd like to book Sony Villa Ambika 2, Bazargaon, Nagpur\n\nDate:\nNumber of guests:\nType of guest (bachelor/family/mix group):",
   "call": "or call",
   "ig": "Photos & reels on Instagram",
   "uses_h": "Book it for",
@@ -58,8 +58,9 @@
   "fac_kitchen": "Fully equipped modular kitchen",
   "fac_speaker": "Party speaker",
   "fac_power": "Power backup (inverter)",
-  "fac_net": "Strong internet connection",
+  "fac_net": "Strong Wi-Fi",
   "fac_parking": "Parking",
   "fac_food": "Restaurant under 100 m away",
-  "fac_food_p": "Order food from there, home delivery available."
+  "fac_food_p": "Order food from there, home delivery available.",
+  "tour_h": "Look inside"
 }

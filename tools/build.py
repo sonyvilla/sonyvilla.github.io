@@ -40,30 +40,72 @@ def icon(name, cls):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{d}"/></svg>'
 
 
-def photos_meta():
-    p = os.path.join(SRC, "photos.json")
-    return json.loads(read(p)) if os.path.exists(p) else {}
+def media():
+    p = os.path.join(SRC, "media.json")
+    return json.loads(read(p)) if os.path.exists(p) else {"photos": {}, "gallery": [], "videos": []}
+
+
+def widths_for(key):
+    d = os.path.join(OUT, "assets", "img")
+    if not os.path.isdir(d):
+        return []
+    ws = []
+    for f in os.listdir(d):
+        m = re.fullmatch(re.escape(key) + r"-(\d+)\.webp", f)
+        if m:
+            ws.append(int(m.group(1)))
+    return sorted(ws)
+
+
+def img_tag(key, lang, meta, cls="", eager=False, sizes="(min-width: 900px) 1040px, 100vw"):
+    have = widths_for(key)
+    p = meta["photos"].get(key, {})
+    alt = p.get("alt", {}).get(lang) or p.get("alt", {}).get("en", "")
+    srcset = ", ".join(f"/assets/img/{key}-{w}.webp {w}w" for w in have)
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    pos = f' style="object-position:{p["pos"]}"' if p.get("pos") else ""
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="/assets/img/{key}-{have[-1]}.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'alt="{esc(alt)}" decoding="async"{load}{pos}>')
 
 
 def photo(key, label, lang, meta, cls="photo"):
-    have = [w for w in WIDTHS if os.path.exists(os.path.join(OUT, "assets", "img", f"{key}-{w}.webp"))]
-    if not have:
+    if not widths_for(key):
         return (f'<figure class="{cls} ph" role="img" aria-label="{esc(label)}">'
                 f'<span>{esc(label)}</span></figure>')
-    alt = meta.get(key, {}).get("alt", {}).get(lang) or meta.get(key, {}).get("alt", {}).get("en", "")
-    srcset = ", ".join(f"/assets/img/{key}-{w}.webp {w}w" for w in have)
-    eager = ' fetchpriority="high"' if key == "hero" else ' loading="lazy"'
-    return (f'<figure class="{cls}"><img src="/assets/img/{key}-{have[-1]}.webp" srcset="{srcset}" '
-            f'sizes="(min-width: 900px) 1040px, 100vw" alt="{esc(alt)}" decoding="async"{eager}></figure>')
+    return f'<figure class="{cls}">{img_tag(key, lang, meta, sizes="(min-width: 900px) 600px, 100vw")}</figure>'
+
+
+def hero(lang, meta):
+    if not widths_for("hero"):
+        return photo("hero", "Photo · pool at night", lang, meta)
+    sides = all(widths_for(k) for k in ("hero-l", "hero-r"))
+    if not sides:
+        return f'<figure class="photo hero-photo">{img_tag("hero", lang, meta, eager=True)}</figure>'
+    return ('<figure class="photo hero-photo trio">'
+            + img_tag("hero-l", lang, meta, cls="side", sizes="(min-width: 900px) 330px, 1px")
+            + img_tag("hero", lang, meta, cls="main", eager=True, sizes="(min-width: 900px) 400px, 100vw")
+            + img_tag("hero-r", lang, meta, cls="side", sizes="(min-width: 900px) 330px, 1px")
+            + '</figure>')
 
 
 def gallery(lang, s, meta):
-    items = meta.get("gallery", [])
-    if not items:
+    shots = [k for k in meta.get("gallery", []) if widths_for(k)]
+    vids = [v for v in meta.get("videos", []) if os.path.exists(os.path.join(OUT, "assets", "media", v["key"] + ".mp4"))]
+    if not shots and not vids:
         return ""
-    figs = "\n".join(f"      <li>{photo(k, k, lang, meta, 'shot')}</li>" for k in items)
-    return (f'  <section class="gallery" aria-labelledby="gal-h">\n    <h2 id="gal-h">{esc(s["gallery_h"])}</h2>\n'
-            f'    <ul>\n{figs}\n    </ul>\n  </section>\n')
+    out = f'  <section class="gallery" aria-labelledby="gal-h">\n    <h2 id="gal-h">{esc(s["gallery_h"])}</h2>\n'
+    if shots:
+        lis = "".join(f'<li><figure class="shot">{img_tag(k, lang, meta, sizes="(min-width: 900px) 340px, 50vw")}</figure></li>' for k in shots)
+        out += f'    <ul class="shots">{lis}</ul>\n'
+    if vids:
+        lis = "".join(
+            f'<li><figure class="clip"><video src="/assets/media/{v["key"]}.mp4" poster="/assets/media/{v["key"]}.webp" '
+            f'muted playsinline loop preload="none" controls aria-label="{esc(v["cap"].get(lang, v["cap"]["en"]))}"></video>'
+            f'<figcaption>{esc(v["cap"].get(lang, v["cap"]["en"]))}</figcaption></figure></li>'
+            for v in vids)
+        out += f'    <h3 class="tour-h">{esc(s["tour_h"])}</h3>\n    <ul class="tour">{lis}</ul>\n'
+    return out + "  </section>\n"
 
 
 def route_map(s):
@@ -155,7 +197,7 @@ def ld(s, url):
 def build():
     tpl = read(SRC, "template.html")
     strands = re.findall(r'<svg class="strand [lr]".*?</svg>', tpl)
-    meta = photos_meta()
+    meta = media()
     v = time.strftime("%Y%m%d%H%M")
     alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{p}">' for c, _, p in LANGS)
     alternates += f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/">'
@@ -174,6 +216,7 @@ def build():
             "@pin_href": esc(f"https://wa.me/{WA_NUMBER}?text={quote(s['pin_text'])}"),
             "@wa_icon": icon("whatsapp", "i-wa"), "@ig_icon": icon("instagram", "i-ig"),
             "@gallery": gallery(code, s, meta),
+            "@hero": hero(code, meta),
             "@head_script": HEAD_SCRIPT if code == "en" else "",
             "@chooser": chooser(*strands) if code == "en" else "",
             "@map": route_map(s),

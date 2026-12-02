@@ -47,7 +47,8 @@ A single, family-run private villa with its own pool, booked directly with the o
 
 ## Evidence on Hand
 
-- Instagram profile with about 464 followers and reels of the villa and pool. No photos are in this repo yet; the owner needs to supply them.
+- Instagram profile with about 464 followers and reels of the villa and pool.
+- 12 photos and 15 short clips supplied on 2 Dec 2026 (owner and guest photos, used with permission), kept in photos/ (not committed). src/media.json says which are used where; tools/media.py makes the web files. Two group photos of guests and one very small bedroom photo are not used.
 - No testimonials, reviews or prices are on hand. Do not invent any of them.
 
 ## Product Principles
