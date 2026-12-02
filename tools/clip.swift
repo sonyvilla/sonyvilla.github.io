@@ -1,6 +1,6 @@
 // Re-encode a phone clip for the web: H.264, fixed width, fixed bitrate, no audio, no metadata.
 // Build: swiftc -O tools/clip.swift -o tools/.clip
-// Use:   tools/.clip <in.mp4> <out.mp4> [width=360] [kbps=700] [maxSeconds=8]
+// Use:   tools/.clip <in.mp4> <out.mp4> [width=360] [kbps=700] [maxSeconds=8] [startSeconds=0]
 import AVFoundation
 import Foundation
 
@@ -10,6 +10,7 @@ let src = URL(fileURLWithPath: args[1]), dst = URL(fileURLWithPath: args[2])
 let width = args.count > 3 ? Int(args[3])! : 360
 let kbps = args.count > 4 ? Int(args[4])! : 700
 let maxSeconds = args.count > 5 ? Double(args[5])! : 8
+let startSeconds = args.count > 6 ? Double(args[6])! : 0
 
 let asset = AVURLAsset(url: src)
 let sem = DispatchSemaphore(value: 0)
@@ -24,10 +25,11 @@ Task {
         let outW = min(width, Int(w0)) / 2 * 2
         let outH = Int((Double(outW) * Double(h0) / Double(w0)).rounded()) / 2 * 2
         let duration = try await asset.load(.duration)
-        let end = min(CMTimeGetSeconds(duration), maxSeconds)
+        let end = min(CMTimeGetSeconds(duration) - startSeconds, maxSeconds)
+        let start = CMTime(seconds: startSeconds, preferredTimescale: 600)
 
         let reader = try AVAssetReader(asset: asset)
-        reader.timeRange = CMTimeRange(start: .zero, duration: CMTime(seconds: end, preferredTimescale: 600))
+        reader.timeRange = CMTimeRange(start: start, duration: CMTime(seconds: end, preferredTimescale: 600))
         let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
         reader.add(out)
 
@@ -52,7 +54,7 @@ Task {
         writer.add(input)
         reader.startReading()
         writer.startWriting()
-        writer.startSession(atSourceTime: .zero)
+        writer.startSession(atSourceTime: start)
         while reader.status == .reading {
             if input.isReadyForMoreMediaData {
                 if let buf = out.copyNextSampleBuffer() { input.append(buf) } else { break }

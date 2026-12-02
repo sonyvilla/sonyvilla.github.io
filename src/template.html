@@ -53,7 +53,7 @@
     <h2 id="fac-h">{{fac_h}}</h2>
     <div class="fac-groups">
       <div class="fac-group"><h3>{{fac_g1}}</h3><ul class="fac-list"><li>{{@ic:pool}}<span>{{fac_pool}}</span></li><li>{{@ic:lawn}}<span>{{fac_lawn}}</span></li><li>{{@ic:gazebo}}<span>{{fac_gazebo}}</span></li><li>{{@ic:pergola}}<span>{{fac_pergola}}</span></li></ul></div>
-      <div class="fac-group"><h3>{{fac_g2}}</h3><ul class="fac-list"><li>{{@ic:rooms}}<span>{{fac_rooms}}</span></li><li>{{@ic:hall}}<span>{{fac_hall}}</span></li><li>{{@ic:kitchen}}<span>{{fac_kitchen}}</span></li></ul></div>
+      <div class="fac-group"><h3>{{fac_g2}}</h3><ul class="fac-list"><li>{{@ic:rooms}}<span>{{fac_rooms}}</span></li><li>{{@ic:hall}}<span>{{fac_hall}}</span></li><li>{{@ic:kitchen}}<span>{{fac_kitchen}}<small>{{fac_kitchen_p}}</small></span></li><li>{{@ic:tv}}<span>{{fac_tv}}</span></li><li>{{@ic:water}}<span>{{fac_water}}</span></li></ul></div>
       <div class="fac-group"><h3>{{fac_g3}}</h3><ul class="fac-list"><li>{{@ic:speaker}}<span>{{fac_speaker}}</span></li><li>{{@ic:power}}<span>{{fac_power}}</span></li><li>{{@ic:net}}<span>{{fac_net}}</span></li><li>{{@ic:parking}}<span>{{fac_parking}}</span></li><li>{{@ic:food}}<span>{{fac_food}}<small>{{fac_food_p}}</small></span></li></ul></div>
     </div>
   </section>
@@ -66,6 +66,11 @@
       <li>{{step2}}</li>
       <li>{{step3}}</li>
     </ol>
+    <div class="good">
+      <h3>{{good_h}}</h3>
+      <ul><li>{{good1}}</li><li>{{good2}}</li><li>{{good3}}</li></ul>
+      <a href="{{@rules}}">{{good_more}}</a>
+    </div>
     <a class="wa" href="{{@wa_href}}">{{@wa_icon}}<span>{{wa}}</span></a>
   </section>
 
@@ -95,7 +100,7 @@
   <div class="string band" aria-hidden="true"></div>
   <p class="foot-name">Sony Villa Ambika 2</p>
   <p>{{where_p}} {{rates}}</p>
-  <p class="foot-links"><a href="tel:+919373536580">93735 36580</a> · <a href="tel:+919420137959">94201 37959</a> · <a href="https://www.instagram.com/sony_villa_bazaragaon_nagpur/">Instagram</a></p>
+  <p class="foot-links"><a href="tel:+919373536580">93735 36580</a> · <a href="tel:+919420137959">94201 37959</a> · <a href="https://www.instagram.com/sony_villa_bazaragaon_nagpur/">Instagram</a> · <a href="{{@rules}}">{{rules_link}}</a></p>
   <nav class="langs foot-langs" aria-label="{{lang_label}}">{{@langs}}</nav>
 </footer>
 

@@ -27,7 +27,7 @@ A single, family-run private villa with its own pool, booked directly with the o
 
 - Booking happens over WhatsApp or phone with the owner: 9373536580 and 9420137959 (Indian mobile numbers; use +91 in links). WhatsApp chats go to 9420137959.
 - Promoted uses: overnight stays, parties and small events, photo and video shoots. Day picnics are not promoted.
-- Rates are not published. Every rate question goes to WhatsApp or a call ("ask for rates").
+- Rates are not published. Every rate question goes to WhatsApp or a call ("ask for rates"). Policy charges from the house rules (extra guest, deposit, late check-out) are published on the rules page.
 - Instagram: https://www.instagram.com/sony_villa_bazaragaon_nagpur/ (display name "Sony Villa Ambika 2"; posts are reels). Guests and creators also post reels shot at the villa.
 - Custom domain possible later; `sonyvilla.in` was free on 2 Dec 2026 (not registered). Until then the address is sonyvilla.github.io.
 
@@ -38,7 +38,9 @@ A single, family-run private villa with its own pool, booked directly with the o
 - Stands alone: no links to or from other personal websites.
 - Facilities (confirmed by the owner's family, 2 Dec 2026): private swimming pool; fully air-conditioned 3BHK; large air-conditioned hall; fully equipped modular kitchen; party speaker; power backup (inverter); strong internet connection; lawn; gazebo; pergola; parking; a restaurant under 100 m away with home delivery.
 - Directions: guests enter at the Ambika Farms 2 main entrance (21.126259, 78.773271); the southern lane off SH 250 is fenced. Inside, follow the internal roads to the owner's turn point (21.121303, 78.770584), turn left and drive straight about 180 m to the villa.
-- Undecided / unknown: check-in and check-out times, capacity (guests for a stay vs. an event), house rules (music, alcohol, pets, decoration).
+- House rules (owner, 2 Dec 2026), published at /rules/: check-in 2:00 PM, check-out 10:00 AM; government ID for every guest; no food or drinks in the pool area; no illegal substances; extra guests ₹800 per person; balance paid before check-in; ₹5,000 refundable deposit at check-in; late check-out ₹1,000 per hour; damage forfeits the deposit, major damage recovered; misconduct leads to legal action; kitchen use costs extra.
+- Facilities also include a TV and an Aquaguard water purifier.
+- Undecided / unknown: capacity (guests for a stay vs. an event).
 
 ## Brand Commitments
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{rules_title}}</title>
+<meta name="description" content="{{rules_desc}}">
+<meta name="theme-color" content="#16193A">
+<link rel="canonical" href="{{@url}}">
+{{@alternates}}
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sony Villa Ambika 2">
+<meta property="og:title" content="{{rules_title}}">
+<meta property="og:description" content="{{rules_desc}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:locale" content="{{locale}}">
+{{@og_image}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/{{@dispfont}}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css?v={{@v}}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{@v}}">
+</head>
+<body class="rules-page">
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="night rules-top">
+  <div class="string" aria-hidden="true"></div>
+  <nav class="langs" aria-label="{{lang_label}}">{{@langs}}</nav>
+  <a class="home-link" href="{{@home}}"><span class="n1">{{name}}</span> <span class="n2">{{sub}}</span></a>
+</header>
+
+<main id="main" class="rules">
+  <h1>{{rules_h}}</h1>
+  <p class="rules-intro">{{rules_intro}}</p>
+  <dl class="times">
+    <div><dt>{{checkin}}</dt><dd>{{checkin_t}}</dd></div>
+    <div><dt>{{checkout}}</dt><dd>{{checkout_t}}</dd></div>
+  </dl>
+  <ul class="rule-list">
+    <li><h2>{{r_id_h}}</h2><p>{{r_id_p}}</p></li>
+    <li><h2>{{r_pool_h}}</h2><p>{{r_pool_p}}</p></li>
+    <li><h2>{{r_banned_h}}</h2><p>{{r_banned_p}}</p></li>
+    <li><h2>{{r_guests_h}}</h2><p>{{r_guests_p}}</p></li>
+    <li><h2>{{r_pay_h}}</h2><p>{{r_pay_p}}</p><p>{{r_pay_p2}}</p></li>
+    <li><h2>{{r_late_h}}</h2><p>{{r_late_p}}</p></li>
+    <li><h2>{{r_damage_h}}</h2><p>{{r_damage_p}}</p><p>{{r_damage_p2}}</p></li>
+    <li><h2>{{r_conduct_h}}</h2><p>{{r_conduct_p}}</p></li>
+    <li><h2>{{r_kitchen_h}}</h2><p>{{r_kitchen_p}}</p></li>
+  </ul>
+  <p class="rules-thanks">{{rules_thanks}}</p>
+  <div class="rules-act">
+    <a class="wa" href="{{@wa_href}}">{{@wa_icon}}<span>{{wa}}</span></a>
+    <a class="back" href="{{@home}}">{{back}}</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="string band" aria-hidden="true"></div>
+  <p class="foot-name">Sony Villa Ambika 2</p>
+  <p>{{where_p}} {{rates}}</p>
+  <p class="foot-links"><a href="tel:+919373536580">93735 36580</a> · <a href="tel:+919420137959">94201 37959</a> · <a href="https://www.instagram.com/sony_villa_bazaragaon_nagpur/">Instagram</a> · <a href="{{@rules}}">{{rules_link}}</a></p>
+  <nav class="langs foot-langs" aria-label="{{lang_label}}">{{@langs}}</nav>
+</footer>
+<script src="/assets/js/site.js?v={{@v}}" defer></script>
+</body>
+</html>

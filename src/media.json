@@ -139,5 +139,20 @@
         "mr": "पूल"
       }
     }
-  ]
+  ],
+  "film": {
+    "key": "film-party",
+    "src": "0a95e65a-fa33-4409-8411-fe8855765bf9.MP4",
+    "start": 37,
+    "max": 37,
+    "width": 720,
+    "kbps": 900,
+    "poster_at": 40,
+    "cap": {
+      "en": "A party night at the villa, filmed from above",
+      "hi": "विला में पार्टी की एक रात, ऊपर से फ़िल्माई गई",
+      "mr": "विलामधील पार्टीची एक रात्र, वरून टिपलेली"
+    },
+    "note": "Guest-made drone film; trimmed to skip the event title card and the maker's credit."
+  }
 }

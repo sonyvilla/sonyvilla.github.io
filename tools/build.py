@@ -92,9 +92,14 @@ def hero(lang, meta):
 def gallery(lang, s, meta):
     shots = [k for k in meta.get("gallery", []) if widths_for(k)]
     vids = [v for v in meta.get("videos", []) if os.path.exists(os.path.join(OUT, "assets", "media", v["key"] + ".mp4"))]
-    if not shots and not vids:
+    if not shots and not vids and not meta.get("film"):
         return ""
     out = f'  <section class="gallery" aria-labelledby="gal-h">\n    <h2 id="gal-h">{esc(s["gallery_h"])}</h2>\n'
+    fm = meta.get("film")
+    if fm and os.path.exists(os.path.join(OUT, "assets", "media", fm["key"] + ".mp4")):
+        cap = esc(fm["cap"].get(lang, fm["cap"]["en"]))
+        out += (f'    <figure class="tour-film"><video src="/assets/media/{fm["key"]}.mp4" poster="/assets/media/{fm["key"]}.webp" '
+                f'muted playsinline loop preload="none" controls aria-label="{cap}"></video><figcaption>{cap}</figcaption></figure>\n')
     if shots:
         lis = "".join(f'<li><figure class="shot">{img_tag(k, lang, meta, sizes="(min-width: 900px) 340px, 50vw")}</figure></li>' for k in shots)
         out += f'    <ul class="shots">{lis}</ul>\n'
@@ -171,11 +176,11 @@ def chooser(strand_l, strand_r):
             '</div>\n')
 
 
-def langs(cur):
+def langs(cur, suffix=""):
     out = []
     for code, label, path in LANGS:
         attr = ' aria-current="page"' if code == cur else ""
-        out.append(f'<a href="{path}" lang="{code}" hreflang="{code}"{attr}>{label}</a>')
+        out.append(f'<a href="{path}{suffix}" lang="{code}" hreflang="{code}"{attr}>{label}</a>')
     return "".join(out)
 
 
@@ -196,11 +201,14 @@ def ld(s, url):
 
 def build():
     tpl = read(SRC, "template.html")
+    rules_tpl = read(SRC, "rules.html")
     strands = re.findall(r'<svg class="strand [lr]".*?</svg>', tpl)
     meta = media()
     v = time.strftime("%Y%m%d%H%M")
-    alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{p}">' for c, _, p in LANGS)
-    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/">'
+    def alts(suffix=""):
+        a = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{p}{suffix}">' for c, _, p in LANGS)
+        return a + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/{suffix}">'
+    alternates = alts()
     og = os.path.join(OUT, "assets", "img", "og.jpg")
     og_tag = f'<meta property="og:image" content="{BASE}/assets/img/og.jpg">' if os.path.exists(og) else ""
     mp = os.path.join(SRC, "map", "map.json")
@@ -221,6 +229,7 @@ def build():
             "@chooser": chooser(*strands) if code == "en" else "",
             "@map": route_map(s),
             "@nav_icon": icon("navigate", "i-nav"), "@replay_icon": icon("replay", "i-replay"),
+            "@rules": path + "rules/", "@home": path,
             "@t1": str(turn_at[0]), "@t2": str(turn_at[1]), "@t3": str(turn_at[2]),
         }
 
@@ -239,6 +248,15 @@ def build():
 
         page = re.sub(r"\{\{([^}]+)\}\}", sub, tpl)
         dest = os.path.join(OUT, path.strip("/"), "index.html")
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "w", encoding="utf-8") as f:
+            f.write(page)
+        print("wrote", os.path.relpath(dest, ROOT))
+        # Rules and guidelines page for this language
+        rep.update({"@url": url + "rules/", "@alternates": alts("rules/"), "@langs": langs(code, "rules/"),
+                    "@head_script": "", "@chooser": ""})
+        page = re.sub(r"\{\{([^}]+)\}\}", sub, rules_tpl)
+        dest = os.path.join(OUT, path.strip("/"), "rules", "index.html")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w", encoding="utf-8") as f:
             f.write(page)

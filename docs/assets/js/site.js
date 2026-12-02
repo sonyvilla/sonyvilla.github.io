@@ -180,8 +180,9 @@
   }
 
   // Video strip: play a clip only while it is on screen; tap, Space or Enter pauses or resumes it.
-  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
-  if (clips.length && !reduce && 'IntersectionObserver' in window) {
+  // Owner's call: clips always play on their own (muted, looping), whatever the motion setting; tap pauses.
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip video, .tour-film video'));
+  if (clips.length && 'IntersectionObserver' in window) {
     var toggle = function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); v.dataset.user = ''; } else { v.pause(); v.dataset.user = 'paused'; } };
     clips.forEach(function (v) {
       v.removeAttribute('controls');
@@ -192,10 +193,15 @@
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting && v.dataset.user !== 'paused') { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        if (e.isIntersecting && v.dataset.user !== 'paused') {
+          v.preload = 'auto';
+          var p = v.play();
+          // If the browser refuses autoplay (e.g. iPhone Low Power Mode), show its play button instead.
+          if (p && p.catch) p.catch(function () { v.setAttribute('controls', ''); });
+        }
         else if (!e.isIntersecting) v.pause();
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.25, rootMargin: '200px 0px' });
     clips.forEach(function (v) { vio.observe(v); });
   }
 

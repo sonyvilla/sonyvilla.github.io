@@ -87,5 +87,29 @@ def main():
         print("clip", v["key"])
 
 
+def film(m):
+    f = m.get("film")
+    if not f:
+        return
+    src = os.path.join(SRC, f["src"])
+    run(os.path.join(ROOT, "tools", ".clip"), src, os.path.join(MED, f"{f['key']}.mp4"),
+        str(f.get("width", 720)), str(f.get("kbps", 900)), str(f.get("max", 40)), str(f.get("start", 0)))
+    with tempfile.TemporaryDirectory() as t:
+        run(os.path.join(ROOT, "tools", ".frames"), src, t, str(f.get("poster_at", f.get("start", 0))))
+        jpg = next(os.path.join(t, x) for x in os.listdir(t) if x.endswith(".jpg"))
+        dst = os.path.join(MED, f"{f['key']}.webp")
+        webp(jpg, dst, int(f.get("width", 720)), 74)
+        origin(dst, f["src"])
+    for x in os.listdir(MED):
+        if ".sb-" in x:
+            os.remove(os.path.join(MED, x))
+    print("film", f["key"])
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--film-only" in sys.argv:
+        film(json.load(open(os.path.join(ROOT, "src", "media.json"), encoding="utf-8")))
+    else:
+        main()
+        film(json.load(open(os.path.join(ROOT, "src", "media.json"), encoding="utf-8")))

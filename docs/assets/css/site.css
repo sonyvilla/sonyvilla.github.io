@@ -121,6 +121,9 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
 .use-text h3 { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.12; color: var(--cream); }
 .use-text p { grid-column: 2; margin-top: 4px; color: var(--mist); max-width: 40ch; }
 
+.tour-film { margin: 24px 0 0; }
+.tour-film video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--frame); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55); cursor: pointer; }
+.tour-film figcaption { margin-top: 8px; font: 700 16px/1.3 var(--text); color: var(--mist); }
 .hero-photo.trio .side { display: none; }
 .shots { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .shots li:first-child { grid-column: 1 / -1; }
@@ -134,6 +137,39 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
 .clip { margin: 0; }
 .clip video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; background: var(--frame); cursor: pointer; }
 .clip figcaption { margin-top: 8px; font: 700 16px/1.3 var(--text); color: var(--mist); }
+.good { margin: 0 0 26px; padding: 18px 20px 20px; border: 1.5px solid var(--wire); border-radius: 6px; }
+.good h3 { font-size: clamp(24px, 6.4vw, 30px); line-height: 1.15; color: var(--cream); }
+:lang(hi) .good h3, :lang(mr) .good h3 { font-weight: 700; font-synthesis: none; }
+.good ul { list-style: none; padding: 0; margin: 10px 0 12px; display: grid; gap: 6px; }
+.good li { position: relative; padding-left: 22px; color: var(--mist); }
+.good li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--bulb); }
+.good a, .back { color: var(--cream); font-weight: 700; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 1.5px; text-underline-offset: .24em; }
+.good a:hover, .back:hover { text-decoration-color: var(--bulb); }
+
+/* ---------- Rules and guidelines page ---------- */
+.rules-top { padding-bottom: 28px; }
+.rules-top > .langs { position: absolute; top: 74px; right: calc(var(--gut) + 14px); }
+.home-link { display: inline-block; margin-top: 52px; font-family: var(--disp); color: var(--cream); text-decoration: none; }
+.home-link .n1 { font-size: clamp(40px, 11vw, 64px); line-height: 1; }
+.home-link .n2 { margin-left: .2em; font-size: clamp(24px, 6vw, 34px); color: var(--marigold-2); }
+:lang(hi) .home-link, :lang(mr) .home-link { font-family: "Kalam", "Yatra One", serif; font-weight: 700; font-synthesis: none; }
+.rules { padding: 40px var(--gut) 56px; background: var(--night-2); }
+.rules h1 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cream); }
+:lang(hi) .rules h1, :lang(mr) .rules h1 { font-weight: 700; font-synthesis: none; line-height: 1.25; }
+.rules-intro { margin-top: 12px; max-width: 60ch; color: var(--mist); }
+.times { margin: 26px 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.times div { padding: 14px 16px; border: 1.5px solid var(--wire); border-radius: 6px; }
+.times dt { font: 700 15px/1.3 var(--text); color: var(--mist); }
+.times dd { margin: 4px 0 0; font: 800 clamp(20px, 5.4vw, 28px)/1.2 var(--text); color: var(--bulb); }
+.rule-list { list-style: none; padding: 0; margin: 10px 0 0; max-width: 72ch; }
+.rule-list li { padding: 18px 0 18px 28px; border-bottom: 1px solid var(--wire); position: relative; }
+.rule-list li::before { content: ""; position: absolute; left: 2px; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: var(--bulb); }
+.rule-list h2 { font: 700 20px/1.35 var(--text); color: var(--cream); }
+.rule-list p { margin-top: 4px; color: var(--mist); }
+.rules-thanks { margin-top: 26px; font: 400 clamp(26px, 6.6vw, 34px)/1.25 var(--disp); color: var(--cream); }
+:lang(hi) .rules-thanks, :lang(mr) .rules-thanks { font-weight: 700; font-synthesis: none; }
+.rules-act { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.rules-act .wa { min-width: min(100%, 320px); }
 .fac-groups { margin-top: 26px; display: grid; gap: 30px; }
 .fac-group h3 { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.12; color: var(--cream); }
 .fac-list { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 4px; }
@@ -144,9 +180,9 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
 .i-fac { width: 26px; height: 26px; margin-top: 1px; fill: none; stroke: var(--cream); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .how ol { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 16px; counter-reset: step; max-width: 44ch; }
-.how li { position: relative; padding-left: 30px; color: var(--cream); }
-.how li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 12px; height: 12px; border-radius: 50%; background: var(--bulb); }
-.how li + li::after { content: ""; position: absolute; left: 7px; top: -14px; height: calc(.62em + 14px); border-left: 2px dotted var(--wire); }
+.how ol > li { position: relative; padding-left: 30px; color: var(--cream); }
+.how ol > li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 12px; height: 12px; border-radius: 50%; background: var(--bulb); }
+.how ol > li + li::after { content: ""; position: absolute; left: 7px; top: -14px; height: calc(.62em + 14px); border-left: 2px dotted var(--wire); }
 .how .wa { width: 100%; max-width: 420px; }
 
 .where p { margin-top: 12px; color: var(--mist); }
@@ -231,7 +267,11 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
   .how .band { grid-column: 1 / -1; }
   .how h2 { grid-column: 1; }
   .how ol { grid-column: 2; grid-row: 2 / span 2; margin: 10px 0 0; }
-  .how .wa { grid-column: 1; margin-top: 24px; }
+  .how .wa { grid-column: 1; grid-row: 3; margin-top: 24px; }
+  .how .good { grid-column: 2; grid-row: 4; margin: 24px 0 0; }
+  .rules-top > .langs { top: 96px; }
+  .rules { padding: 72px max(var(--gut), calc((100% - 760px) / 2)) 96px; }
+  .home-link { margin-top: 64px; }
   .night .hero-photo.trio { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
   .hero-photo.trio img { height: 100%; border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55); }
   .hero-photo.trio .side { display: block; }

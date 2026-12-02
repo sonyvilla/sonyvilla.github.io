@@ -38,6 +38,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Inside route (owner): from the main entrance follow the internal roads to the turn point 21.121303, 78.770584, turn left, straight about 180 m to the villa. The map draws it solid on the mapped layout roads (latest OSM, 2 Dec 2026), no dashed stretch; the car still enters NH 53 from the right (Nagpur is east), as the owner confirmed.
 
+- Rules and guidelines (owner): own page per language (/rules/, /hi/rules/, /mr/rules/), Read mode in the same world; the home page carries a Good to know box (times, ID, deposit) in How to book plus footer links. Chosen over an FAQ so firm rules stay firm and the owner has one link to send. Facilities add TV and Aquaguard water purifier; the kitchen notes its extra charge. A guest drone film of a party night (trimmed 37 s, silent, autoplays) leads The villa section. Clips and the film always autoplay when on screen, regardless of reduced-motion (owner's call); tap pauses.
+
 ## Unresolved
 
 - Hindi and Marathi copy needs a native speaker's check.
