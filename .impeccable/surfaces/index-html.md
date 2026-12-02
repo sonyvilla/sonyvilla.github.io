@@ -36,11 +36,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Real photos and clips (user supplied): night pool leads the first viewport (phone); on desktop the frame is a trio of night shots (gazebo, pool, path). Uses carry bedroom, poolside seating at night, dusk deck. The villa section holds three photos and a strip of five silent H.264 clips (hall, kitchen, bedroom, lawn and gazebo, pool) that play only while on screen; tap, Space or Enter pauses. WhatsApp draft uses the owner's format (date, guests, type of guest).
 
-- Inside route (owner): from the main entrance follow the internal roads to the turn point 21.121303, 78.770584, turn left, straight about 100 m to the villa (villa at 21.121536, 78.771468). The map draws it solid on the mapped layout roads (latest OSM, 2 Dec 2026), no dashed stretch; the car still enters NH 53 from the right (Nagpur is east), as the owner confirmed.
+- Inside route (owner): from the main entrance follow the internal road about 450 m to the owner's checkpoint 21.123024, 78.771513, turn left, straight about 170 m to the villa (villa at 21.121536, 78.771468). The map draws it solid on the mapped layout roads (latest OSM, 2 Dec 2026), no dashed stretch; the car still enters NH 53 from the right (Nagpur is east), as the owner confirmed.
 
 - Rules and guidelines (owner): own page per language (/rules/, /hi/rules/, /mr/rules/), Read mode in the same world; the home page carries a Good to know box (times, ID, deposit) in How to book plus footer links. Chosen over an FAQ so firm rules stay firm and the owner has one link to send. Facilities add TV and Aquaguard water purifier; the kitchen notes its extra charge. A guest drone film of a party night (trimmed 37 s, silent, autoplays) leads The villa section. Clips and the film always autoplay when on screen, regardless of reduced-motion (owner's call); tap pauses.
 
-- Hero is now the daytime pool (owner's choice), single photo on phones and desktop; the night shots moved into a five-photo gallery. Google Maps directions pass the main entrance and the turn point as waypoints so Google follows the same route as the drawn map. Time cards on the rules page are cream (Light Is Bulb Rule kept).
+- Hero is a strip of four photos opening on the daytime pool (owner's choice), then the blue-lit pool, gazebo at dusk and lit path: swipe strip on phones, one row on desktop. The gallery keeps the two other night photos. Google Maps directions pass the main entrance and the turn point as waypoints (main entrance, owner checkpoint) so Google follows the same route as the drawn map. Time cards on the rules page are cream (Light Is Bulb Rule kept).
 
 ## Unresolved
 

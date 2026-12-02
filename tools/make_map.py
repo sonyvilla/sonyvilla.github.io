@@ -26,7 +26,7 @@ VILLA = (21.121536200386778, 78.77146839874557)  # villa location from the owner
 # Ambika Farms 2 main entrance, from the owner (the southern lane off SH 250 is fenced)
 ENTRANCE = (21.126258629118052, 78.77327053856587)
 ENTRANCE_NODE = 8133558924  # inside end of the entrance stub in OSM
-TURN = (21.121303218569548, 78.77058359055872)  # owner: turn left here, then straight to the villa
+TURN = (21.123024132098276, 78.7715127423148)  # owner's checkpoint: turn left here, then straight to the villa
 LAT0 = (LAT_MIN + LAT_MAX) / 2
 K = 0.5  # viewBox units per metre
 

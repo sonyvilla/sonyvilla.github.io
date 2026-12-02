@@ -84,10 +84,7 @@
     }
   },
   "gallery": [
-    "g-pool-blue",
-    "g-gazebo-dusk",
     "g-pool-night",
-    "g-path-night",
     "g-gazebo-night"
   ],
   "videos": [
@@ -156,5 +153,11 @@
       "mr": "विलामधील पार्टीची एक रात्र, वरून टिपलेली"
     },
     "note": "Guest-made drone film; trimmed to skip the event title card and the maker's credit."
-  }
+  },
+  "hero_set": [
+    "hero",
+    "g-pool-blue",
+    "g-gazebo-dusk",
+    "g-path-night"
+  ]
 }

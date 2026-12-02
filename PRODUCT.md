@@ -37,7 +37,7 @@ A single, family-run private villa with its own pool, booked directly with the o
 - No online booking, availability calendar, or payment.
 - Stands alone: no links to or from other personal websites.
 - Facilities (confirmed by the owner's family, 2 Dec 2026): private swimming pool; fully air-conditioned 3BHK; large air-conditioned hall; fully equipped modular kitchen; party speaker; power backup (inverter); strong internet connection; lawn; gazebo; pergola; parking; a restaurant under 100 m away with home delivery.
-- Directions: guests enter at the Ambika Farms 2 main entrance (21.126259, 78.773271); the southern lane off SH 250 is fenced. Inside, follow the internal roads to the owner's turn point (21.121303, 78.770584), turn left and drive straight about 100 m to the villa at 21.121536, 78.771468.
+- Directions: guests enter at the Ambika Farms 2 main entrance (21.126259, 78.773271); the southern lane off SH 250 is fenced. Inside, follow the internal roads along the internal road about 450 m to the owner's checkpoint (21.123024, 78.771513), turn left and drive straight about 170 m to the villa at 21.121536, 78.771468.
 - House rules (owner, 2 Dec 2026), published at /rules/: check-in 2:00 PM, check-out 10:00 AM; government ID for every guest; no food or drinks in the pool area; no illegal substances; extra guests ₹800 per person; balance paid before check-in; ₹5,000 refundable deposit at check-in; late check-out ₹1,000 per hour; damage forfeits the deposit, major damage recovered; misconduct leads to legal action; kitchen use costs extra.
 - Facilities also include a TV and an Aquaguard water purifier.
 - Undecided / unknown: capacity (guests for a stay vs. an event).

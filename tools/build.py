@@ -77,16 +77,15 @@ def photo(key, label, lang, meta, cls="photo"):
 
 
 def hero(lang, meta):
-    if not widths_for("hero"):
+    keys = [k for k in meta.get("hero_set", ["hero"]) if widths_for(k)]
+    if not keys:
         return photo("hero", "Photo · pool at night", lang, meta)
-    sides = all(widths_for(k) for k in ("hero-l", "hero-r"))
-    if not sides:
-        return f'<figure class="photo hero-photo">{img_tag("hero", lang, meta, eager=True)}</figure>'
-    return ('<figure class="photo hero-photo trio">'
-            + img_tag("hero-l", lang, meta, cls="side", sizes="(min-width: 900px) 330px, 1px")
-            + img_tag("hero", lang, meta, cls="main", eager=True, sizes="(min-width: 900px) 400px, 100vw")
-            + img_tag("hero-r", lang, meta, cls="side", sizes="(min-width: 900px) 330px, 1px")
-            + '</figure>')
+    if len(keys) == 1:
+        return f'<figure class="photo hero-photo">{img_tag(keys[0], lang, meta, eager=True)}</figure>'
+    items = "".join(
+        f'<li><figure class="photo">{img_tag(k, lang, meta, eager=(i == 0), sizes="(min-width: 900px) 320px, 86vw")}</figure></li>'
+        for i, k in enumerate(keys))
+    return f'<ul class="hero-strip">{items}</ul>'
 
 
 def gallery(lang, s, meta):
@@ -102,7 +101,7 @@ def gallery(lang, s, meta):
                 f'muted playsinline loop preload="none" controls aria-label="{cap}"></video><figcaption>{cap}</figcaption></figure>\n')
     if shots:
         lis = "".join(f'<li><figure class="shot">{img_tag(k, lang, meta, sizes="(min-width: 900px) 340px, 50vw")}</figure></li>' for k in shots)
-        out += f'    <ul class="shots">{lis}</ul>\n'
+        out += f'    <ul class="shots n{len(shots)}">{lis}</ul>\n'
     if vids:
         lis = "".join(
             f'<li><figure class="clip"><video src="/assets/media/{v["key"]}.mp4" poster="/assets/media/{v["key"]}.webp" '
