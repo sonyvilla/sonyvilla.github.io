@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-02T13:28:17.269Z",
         "reason": "Claude: unchosen Painted Board decision sketch (gitignored, not shipped); the shipped Jhalar Night system in DESIGN.md does not use Rozha One"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/rules.html"
+        ],
+        "createdAt": "2026-12-02T14:51:32.847Z",
+        "reason": "Claude: unstyled build template; its /assets/css/site.css link only resolves in docs/. Built rules pages detect without this finding"
       }
     ]
   }
