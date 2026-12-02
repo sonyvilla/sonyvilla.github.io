@@ -2,30 +2,12 @@
   "note": "Which supplied photo or clip goes where. Sources live in photos/ (not committed). Run python3 tools/media.py, then python3 tools/build.py.",
   "photos": {
     "hero": {
-      "src": "a2795079-8f81-4bc7-9ccc-652976f08c16.jpg",
+      "src": "bee0867e-4614-4c8a-8075-058b3e5e0386.jpg",
       "pos": "50% 66%",
       "alt": {
-        "en": "The private pool lit blue at night, with palms and the villa behind",
-        "hi": "रात में नीली रोशनी में जगमगाता प्राइवेट पूल, पीछे पौधे और विला",
-        "mr": "रात्री निळ्या प्रकाशात उजळलेला प्रायव्हेट पूल, मागे झाडे आणि विला"
-      }
-    },
-    "hero-l": {
-      "src": "bb45dc24-e8f7-4364-8a90-909e15fc77be.jpg",
-      "pos": "50% 60%",
-      "alt": {
-        "en": "The gazebo on the lawn at dusk, with chairs and plants",
-        "hi": "शाम के समय लॉन पर गज़ेबो, कुर्सियाँ और पौधे",
-        "mr": "संध्याकाळी लॉनवरील गझेबो, खुर्च्या आणि झाडे"
-      }
-    },
-    "hero-r": {
-      "src": "d2931625-2048-4f7c-aa53-cda15cf001db.jpg",
-      "pos": "50% 60%",
-      "alt": {
-        "en": "The villa and its lit path at dusk",
-        "hi": "शाम के समय विला और रोशनी वाला रास्ता",
-        "mr": "संध्याकाळी विला आणि उजळलेला रस्ता"
+        "en": "The pool by day, with the villa and a cloudy sky",
+        "hi": "दिन में पूल, साथ में विला और बादलों भरा आसमान",
+        "mr": "दिवसा पूल, सोबत विला आणि ढगाळ आकाश"
       }
     },
     "stay": {
@@ -55,13 +37,22 @@
         "mr": "संध्याकाळच्या आकाशाखाली कुंड्यांतील पाम असलेला पूल डेक"
       }
     },
-    "g-pool-day": {
-      "src": "bee0867e-4614-4c8a-8075-058b3e5e0386.jpg",
-      "pos": "50% 70%",
+    "g-pool-blue": {
+      "src": "a2795079-8f81-4bc7-9ccc-652976f08c16.jpg",
+      "pos": "50% 66%",
       "alt": {
-        "en": "The pool by day, with the villa and a cloudy sky",
-        "hi": "दिन में पूल, साथ में विला और बादलों भरा आसमान",
-        "mr": "दिवसा पूल, सोबत विला आणि ढगाळ आकाश"
+        "en": "The private pool lit blue at night, with palms and the villa behind",
+        "hi": "रात में नीली रोशनी में जगमगाता प्राइवेट पूल, पीछे पौधे और विला",
+        "mr": "रात्री निळ्या प्रकाशात उजळलेला प्रायव्हेट पूल, मागे झाडे आणि विला"
+      }
+    },
+    "g-gazebo-dusk": {
+      "src": "bb45dc24-e8f7-4364-8a90-909e15fc77be.jpg",
+      "pos": "50% 60%",
+      "alt": {
+        "en": "The gazebo on the lawn at dusk, with chairs and plants",
+        "hi": "शाम के समय लॉन पर गज़ेबो, कुर्सियाँ और पौधे",
+        "mr": "संध्याकाळी लॉनवरील गझेबो, खुर्च्या आणि झाडे"
       }
     },
     "g-pool-night": {
@@ -71,6 +62,15 @@
         "en": "The pool glowing turquoise at night beside a palm",
         "hi": "रात में फ़िरोज़ी रोशनी में पूल और पास में पाम",
         "mr": "रात्री नीलमणी प्रकाशात पूल आणि शेजारी पाम"
+      }
+    },
+    "g-path-night": {
+      "src": "d2931625-2048-4f7c-aa53-cda15cf001db.jpg",
+      "pos": "50% 60%",
+      "alt": {
+        "en": "The villa and its lit path at dusk",
+        "hi": "शाम के समय विला और रोशनी वाला रास्ता",
+        "mr": "संध्याकाळी विला आणि उजळलेला रस्ता"
       }
     },
     "g-gazebo-night": {
@@ -84,8 +84,10 @@
     }
   },
   "gallery": [
-    "g-pool-day",
+    "g-pool-blue",
+    "g-gazebo-dusk",
     "g-pool-night",
+    "g-path-night",
     "g-gazebo-night"
   ],
   "videos": [

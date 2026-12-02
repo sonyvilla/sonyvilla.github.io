@@ -46,7 +46,7 @@ def webp(src, dst, w, quality=78):
         run("cwebp", "-q", str(quality), "-metadata", "none", tmp, "-o", dst)
 
 
-def main():
+def main(photos_only=False):
     m = json.load(open(os.path.join(ROOT, "src", "media.json"), encoding="utf-8"))
     os.makedirs(IMG, exist_ok=True)
     os.makedirs(MED, exist_ok=True)
@@ -74,6 +74,8 @@ def main():
         origin(os.path.join(IMG, "og.jpg"), m["photos"]["hero"]["src"])
     print("share image og.jpg")
 
+    if photos_only:
+        return
     clip = os.path.join(ROOT, "tools", ".clip")
     for v in m["videos"]:
         src = os.path.join(SRC, v["src"])
@@ -110,6 +112,8 @@ if __name__ == "__main__":
     import sys
     if "--film-only" in sys.argv:
         film(json.load(open(os.path.join(ROOT, "src", "media.json"), encoding="utf-8")))
+    elif "--photos-only" in sys.argv:
+        main(photos_only=True)
     else:
         main()
         film(json.load(open(os.path.join(ROOT, "src", "media.json"), encoding="utf-8")))

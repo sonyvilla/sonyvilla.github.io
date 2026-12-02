@@ -22,7 +22,7 @@ MAP = os.path.join(ROOT, "src", "map")
 
 # Map extent (lat/lon) and the villa point from the owner's shared location (Plus Code 7JHW4QCC+8VW)
 LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = 21.1180, 21.1410, 78.7640, 78.7860
-VILLA = (21.120863, 78.772203)
+VILLA = (21.121536200386778, 78.77146839874557)  # villa location from the owner
 # Ambika Farms 2 main entrance, from the owner (the southern lane off SH 250 is fenced)
 ENTRANCE = (21.126258629118052, 78.77327053856587)
 ENTRANCE_NODE = 8133558924  # inside end of the entrance stub in OSM
