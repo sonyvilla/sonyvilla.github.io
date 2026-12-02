@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/index.html"
+        ],
+        "createdAt": "2026-12-02T12:56:01.910Z",
+        "reason": "Claude measured in Chrome: .uses has 20px side padding at 390px and 200px at 1440px; detector does not resolve max() padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/hi/index.html"
+        ],
+        "createdAt": "2026-12-02T12:56:01.941Z",
+        "reason": "Claude measured in Chrome: .uses has 20px side padding at 390px and 200px at 1440px; detector does not resolve max() padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mr/index.html"
+        ],
+        "createdAt": "2026-12-02T12:56:01.972Z",
+        "reason": "Claude measured in Chrome: .uses has 20px side padding at 390px and 200px at 1440px; detector does not resolve max() padding"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/template.html"
+        ],
+        "createdAt": "2026-12-02T12:56:43.086Z",
+        "reason": "Claude: unstyled build template; its /assets/css/site.css link only resolves in docs/. Built pages docs/*.html detect with 0 findings"
+      }
+    ]
+  }
+}

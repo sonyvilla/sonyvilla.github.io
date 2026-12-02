@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#16193A">
+<link rel="canonical" href="{{@url}}">
+{{@alternates}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sony Villa Ambika 2">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:locale" content="{{locale}}">
+{{@og_image}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/{{@dispfont}}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css?v={{@v}}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{@v}}">
+<script type="application/ld+json">{{@ld}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="night">
+  <div class="string" aria-hidden="true"></div>
+  <svg class="strand l" viewBox="0 0 16 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><line x1="8" y1="0" x2="8" y2="136"/><g class="m1"><circle cx="8" cy="18" r="7"/><circle cx="8" cy="44" r="7"/><circle cx="8" cy="70" r="7"/><circle cx="8" cy="96" r="7"/><circle cx="8" cy="122" r="7"/></g><g class="m2"><circle cx="8" cy="31" r="6.5"/><circle cx="8" cy="57" r="6.5"/><circle cx="8" cy="83" r="6.5"/><circle cx="8" cy="109" r="6.5"/></g><path class="leaf" d="M8 130 q-7 6 -3 16 q8 -5 3 -16"/></svg>
+  <svg class="strand r" viewBox="0 0 16 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><line x1="8" y1="0" x2="8" y2="136"/><g class="m1"><circle cx="8" cy="18" r="7"/><circle cx="8" cy="44" r="7"/><circle cx="8" cy="70" r="7"/><circle cx="8" cy="96" r="7"/><circle cx="8" cy="122" r="7"/></g><g class="m2"><circle cx="8" cy="31" r="6.5"/><circle cx="8" cy="57" r="6.5"/><circle cx="8" cy="83" r="6.5"/><circle cx="8" cy="109" r="6.5"/></g><path class="leaf" d="M8 130 q7 6 3 16 q-8 -5 -3 -16"/></svg>
+  <nav class="langs" aria-label="{{lang_label}}">{{@langs}}</nav>
+
+  <h1 class="name"><span class="n1">{{name}}</span> <span class="n2">{{sub}}</span></h1>
+  <p class="line">{{line}}</p>
+  {{@photo:hero:Photo · pool at night}}
+  <div class="act">
+    <a class="wa" href="{{@wa_href}}">{{@wa_icon}}<span>{{wa}}</span></a>
+    <p class="call">{{call}} <a href="tel:+919373536580">93735 36580</a> · <a href="tel:+919420137959">94201 37959</a></p>
+    <a class="ig" href="https://www.instagram.com/sony_villa_bazaragaon_nagpur/">{{@ig_icon}}<span>{{ig}}</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="uses" aria-labelledby="uses-h">
+    <h2 id="uses-h">{{uses_h}}</h2>
+    <ul>
+      <li>{{@photo:stay:Photo · bedrooms}}<div class="use-text"><h3>{{use1_h}}</h3><p>{{use1_p}}</p></div></li>
+      <li>{{@photo:party:Photo · a party by the pool}}<div class="use-text"><h3>{{use2_h}}</h3><p>{{use2_p}}</p></div></li>
+      <li>{{@photo:shoot:Photo · a shoot}}<div class="use-text"><h3>{{use3_h}}</h3><p>{{use3_p}}</p></div></li>
+    </ul>
+  </section>
+{{@gallery}}
+  <section class="how" aria-labelledby="how-h">
+    <div class="string band" aria-hidden="true"></div>
+    <h2 id="how-h">{{how_h}}</h2>
+    <ol>
+      <li>{{step1}}</li>
+      <li>{{step2}}</li>
+      <li>{{step3}}</li>
+    </ol>
+    <a class="wa" href="{{@wa_href}}">{{@wa_icon}}<span>{{wa}}</span></a>
+  </section>
+
+  <section class="where" aria-labelledby="where-h">
+    <h2 id="where-h">{{where_h}}</h2>
+    <div class="where-grid">
+      {{@map}}
+      <div class="route-text">
+        <p class="addr">{{where_p}}</p>
+        <ol class="route-steps">
+          <li data-at="0">{{route1}}</li>
+          <li data-at="{{@t1}}">{{route2}}</li>
+          <li data-at="{{@t2}}">{{route3}}</li>
+          <li data-at="{{@t3}}">{{route4}}</li>
+          <li data-at="1">{{route5}}</li>
+        </ol>
+        <div class="route-act">
+          <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.120863%2C78.772203&amp;travelmode=driving">{{@nav_icon}}<span>{{gmaps}}</span></a>
+          <button class="replay" type="button" hidden>{{@replay_icon}}<span>{{replay}}</span></button>
+        </div>
+        <p class="pin-or"><a href="{{@pin_href}}">{{pin_or}}</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="string band" aria-hidden="true"></div>
+  <p class="foot-name">Sony Villa Ambika 2</p>
+  <p>{{where_p}} {{rates}}</p>
+  <p class="foot-links"><a href="tel:+919373536580">93735 36580</a> · <a href="tel:+919420137959">94201 37959</a> · <a href="https://www.instagram.com/sony_villa_bazaragaon_nagpur/">Instagram</a></p>
+  <nav class="langs foot-langs" aria-label="{{lang_label}}">{{@langs}}</nav>
+</footer>
+
+<a class="dock" href="{{@wa_href}}" tabindex="-1" aria-hidden="true">{{@wa_icon}}<span>{{dock}}</span></a>
+<script src="/assets/js/site.js?v={{@v}}" defer></script>
+</body>
+</html>
