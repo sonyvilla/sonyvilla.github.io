@@ -32,6 +32,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - First-visit language chooser on "/" (user request): full-screen, trilingual heading, three cream outline pills (marigold stays reserved for booking). Choice saved in localStorage (sv-lang) from the chooser or the toggle; "/" then redirects a saved हिंदी/मराठी visitor; links with a hash or to /hi/ /mr/ skip it.
 - Road name source: the owner's shared Google Maps link resolves to "Sony villa Ambika 2 Bazargaon Nagpur, Panjara Rd, Bajargoan Panjara"; OSM tags the road ref=SH250 only. The map label and step 2 combine both ("SH 250 · Panjara Road").
 
+- Facilities section (user request): the owner's 12 facilities in three groups (pool and outdoors, indoors, comforts), cream line icons, wire dividers; overnight stay copy says family or group.
+
 ## Unresolved
 
 - Real photos (pool, pool at night, bedrooms, a party setup, a shoot).

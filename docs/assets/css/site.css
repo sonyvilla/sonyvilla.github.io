@@ -121,6 +121,14 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
 .use-text h3 { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.12; color: var(--cream); }
 .use-text p { grid-column: 2; margin-top: 4px; color: var(--mist); max-width: 40ch; }
 
+.fac-groups { margin-top: 26px; display: grid; gap: 30px; }
+.fac-group h3 { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.12; color: var(--cream); }
+.fac-list { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 4px; }
+.fac-list li { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--wire); }
+.fac-list li:last-child { border-bottom: 0; }
+.fac-list span { color: var(--cream); }
+.fac-list small { display: block; margin-top: 2px; font-size: 16px; color: var(--mist); }
+.i-fac { width: 26px; height: 26px; margin-top: 1px; fill: none; stroke: var(--cream); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .gallery ul { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .gallery li:first-child { grid-column: 1 / -1; }
 .shot { border-radius: 6px; overflow: hidden; aspect-ratio: 1; background: var(--frame); }
@@ -216,6 +224,7 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
   .how h2 { grid-column: 1; }
   .how ol { grid-column: 2; grid-row: 2 / span 2; margin: 10px 0 0; }
   .how .wa { grid-column: 1; margin-top: 24px; }
+  .fac-groups { grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 40px; }
   .where-grid { grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; margin-top: 36px; }
   .gallery ul { grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .gallery li:first-child { grid-column: span 2; grid-row: span 2; }

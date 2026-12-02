@@ -36,7 +36,9 @@ A single, family-run private villa with its own pool, booked directly with the o
 - Languages: English, Hindi and Marathi, with a switch on every page. Hindi and Marathi copy must be checked by a native speaker before launch.
 - No online booking, availability calendar, or payment.
 - Stands alone: no links to or from other personal websites.
-- Undecided / unknown: full street address and map pin, check-in and check-out times, capacity (guests for a stay vs. an event), amenities beyond the pool and 3 bedrooms, house rules (music, alcohol, pets, decoration), parking.
+- Facilities (confirmed by the owner's family, 2 Dec 2026): private swimming pool; fully air-conditioned 3BHK; large air-conditioned hall; fully equipped modular kitchen; party speaker; power backup (inverter); strong internet connection; lawn; gazebo; pergola; parking; a restaurant under 100 m away with home delivery.
+- Directions: guests enter at the Ambika Farms 2 main entrance (21.126259, 78.773271); the southern lane off SH 250 is fenced.
+- Undecided / unknown: check-in and check-out times, capacity (guests for a stay vs. an event), house rules (music, alcohol, pets, decoration), the internal turns from the main entrance to the villa.
 
 ## Brand Commitments
 
@@ -46,7 +48,7 @@ A single, family-run private villa with its own pool, booked directly with the o
 ## Evidence on Hand
 
 - Instagram profile with about 464 followers and reels of the villa and pool. No photos are in this repo yet; the owner needs to supply them.
-- No testimonials, reviews, prices, or amenity list are on hand. Do not invent any of them.
+- No testimonials, reviews or prices are on hand. Do not invent any of them.
 
 ## Product Principles
 

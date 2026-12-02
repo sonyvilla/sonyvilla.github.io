@@ -183,6 +183,8 @@ def build():
 
         def sub(m):
             key = m.group(1)
+            if key.startswith("@ic:"):
+                return icon("fac-" + key[4:], "i-fac")
             if key.startswith("@photo:"):
                 _, k, label = key.split(":", 2)
                 return photo(k, label, code, meta)
