@@ -229,6 +229,7 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
 .go .i-nav { stroke: var(--marigold-2); }
 .go:hover .i-nav { stroke: currentColor; }
 .pin-or { margin-top: 12px; font-size: 16px; }
+.pin-or + .pin-or { margin-top: 6px; }
 .pin-or a { color: var(--mist); text-decoration: underline; text-decoration-color: var(--marigold); text-underline-offset: .24em; }
 .pin-or a:hover { color: var(--cream); }
 

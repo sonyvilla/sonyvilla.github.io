@@ -195,6 +195,8 @@ def ld(s, url):
         "address": {"@type": "PostalAddress", "streetAddress": "Ambika Farms 2, Bazargaon",
                     "addressLocality": "Nagpur", "addressRegion": "Maharashtra", "addressCountry": "IN"},
         "sameAs": [IG],
+        "hasMap": "https://maps.app.goo.gl/MBNQB7gGDncr3UQR6",
+        "geo": {"@type": "GeoCoordinates", "latitude": 21.121536, "longitude": 78.771468},
     }
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
