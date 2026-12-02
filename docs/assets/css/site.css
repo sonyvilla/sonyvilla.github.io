@@ -48,8 +48,8 @@ html, body { overflow-x: clip; }
 .string .wire { fill: none; stroke: var(--wire); stroke-width: 1.4; }
 .string .cap { stroke: var(--wire); stroke-width: 1.2; }
 .string .bulb { fill: var(--bulb); }
-.js .night .string .bulb { fill: var(--bulb-dim); transition: fill .9s var(--ease) var(--d, 0ms); }
-.lights-on .night .string .bulb { fill: var(--bulb); }
+.js :is(.night, .chooser) .string .bulb { fill: var(--bulb-dim); transition: fill .9s var(--ease) var(--d, 0ms); }
+.lights-on :is(.night, .chooser) .string .bulb { fill: var(--bulb); }
 
 .strand { position: absolute; top: 14px; width: 16px; height: 92px; }
 .strand.l { left: 8px; } .strand.r { right: 8px; }
@@ -88,6 +88,25 @@ html, body { overflow-x: clip; }
 .ig:hover span { text-decoration-color: var(--marigold); }
 .i-ig { width: 22px; height: 22px; fill: var(--marigold-2); flex: none; }
 
+/* ---------- First-visit language chooser ---------- */
+.chooser { display: none; }
+.choosing body { overflow: hidden; }
+.choosing .chooser { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 30; padding: 0 var(--gut) 36px; overflow-y: auto; background: var(--night); transition: opacity .45s var(--ease); }
+.chosen .chooser { opacity: 0; pointer-events: none; }
+.chooser .string { flex: none; margin: 0 calc(-1 * var(--gut)); }
+.choose-name { margin-top: 40px; font-family: var(--disp); color: var(--cream); }
+.choose-name .n1 { display: block; font-size: clamp(64px, 19vw, 150px); line-height: .9; }
+.choose-name .n2 { display: block; margin-top: 6px; font-size: clamp(30px, 8.6vw, 60px); line-height: 1.05; color: var(--marigold-2); }
+.choose-h { margin-top: 28px; display: grid; gap: 2px; font: 700 20px/1.45 var(--text); color: var(--cream); }
+.choose-h span + span { font-weight: 500; color: var(--mist); }
+.choose-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.choose-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 0 28px; border-radius: 999px; border: 2px solid var(--cream); color: var(--cream); text-decoration: none; transition: background .2s var(--ease), color .2s var(--ease); }
+.choose-list a:hover { background: var(--cream); color: var(--night); }
+.choose-list b { font: 400 30px/1.1 var(--disp); }
+.choose-list a:lang(hi) b, .choose-list a:lang(mr) b { font-family: "Kalam", "Yatra One", serif; font-weight: 700; font-synthesis: none; }
+.choose-list small { font: 500 15px/1.3 var(--text); color: var(--mist); text-align: right; transition: color .2s var(--ease); }
+.choose-list a:hover small { color: var(--night); }
+
 /* ---------- Sections ---------- */
 main > section { padding: 56px var(--gut) 8px; }
 main > section:nth-child(odd) { background: var(--night-2); }
@@ -124,6 +143,11 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
 .rd.trunk { stroke: #61679F; stroke-width: 11; }
 .route-all { stroke: var(--marigold); stroke-opacity: .3; stroke-width: 6; }
 .route-done { stroke: var(--marigold); stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.route-inner { fill: none; stroke: var(--marigold); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 16; transition: stroke-opacity .4s var(--ease); }
+.map.armed .route-inner { stroke-opacity: .35; }
+.map.armed .route-inner.lit { stroke-opacity: 1; }
+.route-motion { fill: none; stroke: none; }
+.lbl.gate { transform: translate(calc(-100% - 12px), -50%); color: var(--cream); }
 .turn { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--bulb); border: 2px solid var(--night); transition: background .5s var(--ease); }
 .map.armed .turn { background: var(--bulb-dim); }
 .map.armed .turn.lit { background: var(--bulb); }
@@ -201,6 +225,12 @@ main h2 { font-size: clamp(38px, 10vw, 64px); line-height: 1.05; color: var(--cr
   .foot > * { grid-column: 1; }
   .foot-langs { grid-column: 2; grid-row: 2 / span 3; align-self: start; margin: 0; }
   .dock { display: none; }
+  .choosing .chooser { align-items: center; text-align: center; }
+  .chooser > :not(.string):not(.strand) { width: 100%; max-width: 520px; }
+  .chooser .string { align-self: stretch; }
+  .chooser > .choose-name { max-width: none; }
+  .choose-name { margin-top: 72px; }
+  .choose-h { justify-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

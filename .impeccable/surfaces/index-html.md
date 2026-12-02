@@ -28,6 +28,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - Instagram link next to the booking actions and in the footer (user request).
 - Where section: a route map drawn from OpenStreetMap roads (tools/make_map.py) with a car that drives the last stretch from Amravati Road (NH 53) at Bazargaon to the villa when the map scrolls into view; each turn bulb and its step light as the car passes, with a replay button and an "Open directions in Google Maps" link to the owner's shared point 21.120863, 78.772203. User request; this is the page's second motion, the header lights stay the first. Reduced motion and no-JS show the full route lit. Map data credited to OpenStreetMap.
 - Marathi uses विला, not व्हिला (user correction).
+- Route correction (owner): the southern lane off SH 250 is fenced; guests enter at the Ambika Farms 2 main entrance (21.126259, 78.773271). The drive now goes NH 53, left onto SH 250, right into the main entrance after about 2.2 km. OSM has no internal roads that reach the villa (mapped layout roads end 160-250 m short), so entrance to villa is a dashed line with "follow the internal road, call us if you need help", not invented turns. The car keeps left (Indian traffic) by a 5px offset; the map stays north-up, so a car from Nagpur (east) enters from the right edge.
+- First-visit language chooser on "/" (user request): full-screen, trilingual heading, three cream outline pills (marigold stays reserved for booking). Choice saved in localStorage (sv-lang) from the chooser or the toggle; "/" then redirects a saved हिंदी/मराठी visitor; links with a hash or to /hi/ /mr/ skip it.
 - Road name source: the owner's shared Google Maps link resolves to "Sony villa Ambika 2 Bazargaon Nagpur, Panjara Rd, Bajargoan Panjara"; OSM tags the road ref=SH250 only. The map label and step 2 combine both ("SH 250 · Panjara Road").
 
 ## Unresolved
@@ -35,5 +37,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - Real photos (pool, pool at night, bedrooms, a party setup, a shoot).
 - Hindi and Marathi copy needs a native speaker's check.
 - Capacity; check-in/out times; house rules.
-- The drive directions come from OpenStreetMap routing; the owner should confirm the turns match the real lane.
+- Turns inside Ambika Farms 2 from the main entrance to the villa (owner can send pins to replace the dashed line).
 - Custom domain later (sonyvilla.in was free on 2 Dec 2026).

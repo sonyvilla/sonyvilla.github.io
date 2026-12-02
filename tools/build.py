@@ -86,11 +86,13 @@ def route_map(s):
             f'<g class="roads">{roads}</g>'
             f'<path class="route-all" d="{m["route"]}"/>'
             f'<path class="route-done" d="{m["route"]}" pathLength="1"/>'
+            f'<path class="route-inner" d="{m["inner"]}"/>'
+            f'<path class="route-motion" d="{m["motion"]}" data-outer="{m["outerFrac"]}"/>'
             f'</svg>{turns}'
             f'<span class="villa-pin" style="left:{100 * vx / W:.2f}%;top:{100 * vy / H:.2f}%"></span>'
             + lbl("nh53", "road", s["lbl_nh53"]) + lbl("sh250", "road", s["lbl_sh250"])
             + lbl("village", "place", s["lbl_village"]) + lbl("nagpur", "dir", s["lbl_nagpur"])
-            + lbl("villa", "home", s["lbl_villa"])
+            + lbl("villa", "home", s["lbl_villa"]) + lbl("gate", "gate", s["lbl_gate"])
             + '<span class="car" aria-hidden="true"><svg viewBox="0 0 30 16" focusable="false">'
               '<rect x="1" y="2" width="28" height="12" rx="4" class="body"/>'
               '<rect x="17" y="4" width="6" height="8" rx="1.5" class="glass"/>'
@@ -99,6 +101,32 @@ def route_map(s):
               '</svg></span>'
             + f'<figcaption class="credit">{esc(s["map_credit"])} © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></figcaption>'
             + '</figure>')
+
+
+HEAD_SCRIPT = (
+    # Before first paint on "/": send a returning visitor to their saved language,
+    # or mark a first visit so the language chooser covers the page.
+    "<script>(function(){try{var v=localStorage.getItem('sv-lang');"
+    "if(v==='hi'||v==='mr'){location.replace('/'+v+'/');return}"
+    "if(!v&&!location.hash)document.documentElement.classList.add('choosing')}catch(e){}})();</script>\n"
+)
+
+
+def chooser(strand_l, strand_r):
+    opts = [("en", "/", "English", "Continue in English"),
+            ("hi", "/hi/", "हिंदी", "हिंदी में देखें"),
+            ("mr", "/mr/", "मराठी", "मराठीत पाहा")]
+    items = "".join(
+        f'<li><a href="{path}" lang="{code}" hreflang="{code}"><b>{label}</b><small>{sub}</small></a></li>'
+        for code, path, label, sub in opts)
+    return ('<div class="chooser" role="dialog" aria-modal="true" aria-labelledby="choose-h">\n'
+            '  <div class="string" aria-hidden="true"></div>\n'
+            f'  {strand_l}\n  {strand_r}\n'
+            '  <p class="choose-name"><span class="n1">Sony Villa</span> <span class="n2">Ambika 2</span></p>\n'
+            '  <h2 class="choose-h" id="choose-h"><span lang="en">Choose your language</span> '
+            '<span lang="hi">अपनी भाषा चुनें</span> <span lang="mr">तुमची भाषा निवडा</span></h2>\n'
+            f'  <ul class="choose-list">{items}</ul>\n'
+            '</div>\n')
 
 
 def langs(cur):
@@ -126,6 +154,7 @@ def ld(s, url):
 
 def build():
     tpl = read(SRC, "template.html")
+    strands = re.findall(r'<svg class="strand [lr]".*?</svg>', tpl)
     meta = photos_meta()
     v = time.strftime("%Y%m%d%H%M")
     alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{p}">' for c, _, p in LANGS)
@@ -145,9 +174,11 @@ def build():
             "@pin_href": esc(f"https://wa.me/{WA_NUMBER}?text={quote(s['pin_text'])}"),
             "@wa_icon": icon("whatsapp", "i-wa"), "@ig_icon": icon("instagram", "i-ig"),
             "@gallery": gallery(code, s, meta),
+            "@head_script": HEAD_SCRIPT if code == "en" else "",
+            "@chooser": chooser(*strands) if code == "en" else "",
             "@map": route_map(s),
             "@nav_icon": icon("navigate", "i-nav"), "@replay_icon": icon("replay", "i-replay"),
-            "@t1": str(turn_at[0]), "@t2": str(turn_at[1]), "@t3": str(turn_at[2]),
+            "@t1": str(turn_at[0]), "@t2": str(turn_at[1]),
         }
 
         def sub(m):

@@ -19,10 +19,10 @@
 <link rel="preload" href="/assets/fonts/{{@dispfont}}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v={{@v}}">
 <link rel="stylesheet" href="/assets/css/site.css?v={{@v}}">
-<script type="application/ld+json">{{@ld}}</script>
+{{@head_script}}<script type="application/ld+json">{{@ld}}</script>
 </head>
 <body>
-<a class="skip" href="#main">{{skip}}</a>
+{{@chooser}}<a class="skip" href="#main">{{skip}}</a>
 
 <header class="night">
   <div class="string" aria-hidden="true"></div>
@@ -71,8 +71,7 @@
           <li data-at="0">{{route1}}</li>
           <li data-at="{{@t1}}">{{route2}}</li>
           <li data-at="{{@t2}}">{{route3}}</li>
-          <li data-at="{{@t3}}">{{route4}}</li>
-          <li data-at="1">{{route5}}</li>
+          <li data-at="1">{{route4}}</li>
         </ol>
         <div class="route-act">
           <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.120863%2C78.772203&amp;travelmode=driving">{{@nav_icon}}<span>{{gmaps}}</span></a>

@@ -61,6 +61,31 @@
     setTimeout(on, 160);
   }
 
+  // Language: remember every explicit choice (chooser or toggle) so "/" opens the right page next time.
+  function remember(v) { try { localStorage.setItem('sv-lang', v); } catch (e) {} }
+  Array.prototype.forEach.call(document.querySelectorAll('.langs a[hreflang]'), function (a) {
+    a.addEventListener('click', function () { remember(a.getAttribute('hreflang')); });
+  });
+  var chooser = document.querySelector('.chooser');
+  if (chooser && root.classList.contains('choosing')) {
+    var behind = Array.prototype.filter.call(document.body.children, function (el) { return el !== chooser && el.tagName !== 'SCRIPT'; });
+    behind.forEach(function (el) { el.setAttribute('inert', ''); });
+    var close = function () {
+      root.classList.add('chosen');
+      behind.forEach(function (el) { el.removeAttribute('inert'); });
+      setTimeout(function () { root.classList.remove('choosing', 'chosen'); }, reduce ? 0 : 450);
+    };
+    chooser.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[hreflang]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var v = a.getAttribute('hreflang');
+      remember(v);
+      if (v === 'en') close(); else location.replace(a.getAttribute('href'));
+    });
+    chooser.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
   var timer;
   window.addEventListener('resize', function () {
     clearTimeout(timer);
@@ -71,7 +96,10 @@
   var map = document.querySelector('.map');
   var stepsList = document.querySelector('.route-steps');
   if (map && stepsList && !reduce) {
-    var path = map.querySelector('.route-done');
+    var drawn = map.querySelector('.route-done');
+    var inner = map.querySelector('.route-inner');
+    var path = map.querySelector('.route-motion');
+    var outerFrac = parseFloat(path.getAttribute('data-outer')) || 1;
     var car = map.querySelector('.car');
     var turns = Array.prototype.slice.call(map.querySelectorAll('.turn'));
     var steps = Array.prototype.slice.call(stepsList.querySelectorAll('li'));
@@ -81,7 +109,7 @@
     var len = path.getTotalLength();
     var stops = steps.map(function (li) { return parseFloat(li.getAttribute('data-at')) || 0; });
     // Time plan: each stretch gets its own duration, with a short pause at every turn.
-    var legs = [2200, 3000, 1400, 900];
+    var legs = [2600, 3000, 1800];
     var pause = 450;
     var plan = [], t0 = 0;
     for (var i = 0; i < legs.length; i++) {
@@ -104,12 +132,16 @@
       var a = path.getPointAtLength(at);
       var b = path.getPointAtLength(Math.min(len, at + 4));
       if (at + 4 > len) { b = a; a = path.getPointAtLength(Math.max(0, at - 4)); }
-      var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-      var x = 100 * (p === 1 ? b.x : a.x) / vb.width, y = 100 * (p === 1 ? b.y : a.y) / vb.height;
-      car.style.left = x + '%';
-      car.style.top = y + '%';
+      var dx = b.x - a.x, dy = b.y - a.y, dl = Math.hypot(dx, dy) || 1;
+      var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      // Keep left, as traffic does in India: shift the car ~5px to the left of its direction of travel.
+      var k = 5 * vb.width / (map.clientWidth || vb.width);
+      var px = (p === 1 ? b.x : a.x) + (dy / dl) * k, py = (p === 1 ? b.y : a.y) - (dx / dl) * k;
+      car.style.left = (100 * px / vb.width) + '%';
+      car.style.top = (100 * py / vb.height) + '%';
       car.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
-      path.style.strokeDashoffset = String(1 - p);
+      drawn.style.strokeDashoffset = String(1 - Math.min(1, p / outerFrac));
+      if (inner) inner.classList.toggle('lit', p >= outerFrac - 0.001);
       turns.forEach(function (el) { el.classList.toggle('lit', p >= parseFloat(el.getAttribute('data-at')) - 0.001); });
       var cur = 0;
       steps.forEach(function (li, k) { if (p >= stops[k] - 0.001) cur = k; li.classList.toggle('lit', p >= stops[k] - 0.001); });

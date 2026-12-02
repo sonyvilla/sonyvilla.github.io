@@ -30,7 +30,7 @@
   "pin_text": "Hi! Please share the location pin for Sony Villa Ambika 2.",
   "rates": "Rates on WhatsApp or call.",
   "dock": "WhatsApp to book",
-  "map_alt": "Map of the drive from Amravati Road at Bazargaon to Sony Villa Ambika 2",
+  "map_alt": "Map of the drive from Amravati Road at Bazargaon to the Ambika Farms 2 main entrance and Sony Villa Ambika 2",
   "lbl_nh53": "NH 53 · Amravati Road",
   "lbl_sh250": "SH 250 · Panjara Road",
   "lbl_village": "Bazargaon",
@@ -38,11 +38,11 @@
   "lbl_villa": "Sony Villa",
   "route1": "From Nagpur, take Amravati Road (NH 53) towards Amravati for about 29 km.",
   "route2": "At Bazargaon, turn left onto the Panjara road (SH 250).",
-  "route3": "After about 2.9 km, take the sharp right into the lane.",
-  "route4": "After about 330 m, bear right.",
-  "route5": "Sony Villa is on your right after about 100 m.",
+  "route3": "After about 2.2 km, turn right into the main entrance of Ambika Farms 2.",
+  "route4": "Inside Ambika Farms 2, follow the internal road to Sony Villa. Call us if you need help finding it.",
   "gmaps": "Open directions in Google Maps",
   "replay": "Play the drive again",
   "pin_or": "or ask us for the location pin on WhatsApp",
-  "map_credit": "Map data"
+  "map_credit": "Map data",
+  "lbl_gate": "Main entrance"
 }
