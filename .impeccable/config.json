@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-02T12:56:43.086Z",
         "reason": "Claude: unstyled build template; its /assets/css/site.css link only resolves in docs/. Built pages docs/*.html detect with 0 findings"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "rozha one",
+        "files": [
+          ".impeccable/mocks/decision/*"
+        ],
+        "createdAt": "2026-12-02T13:28:17.269Z",
+        "reason": "Claude: unchosen Painted Board decision sketch (gitignored, not shipped); the shipped Jhalar Night system in DESIGN.md does not use Rozha One"
       }
     ]
   }
