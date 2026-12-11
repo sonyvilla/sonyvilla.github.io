@@ -291,7 +291,7 @@ All fonts are self-hosted as woff2 and split by `unicode-range` into Latin and D
 - **Closing** (Yatra One 400, clamp(26px, 6.6vw, 34px), 1.25): the rules page's thanks line.
 - **Title Small** (Yatra One 400, clamp(24px, 6.4vw, 30px), 1.15): the Good to know heading.
 - **Body** (Mukta 500, 18px, 1.55; **Body Wide** 19px from 900px): all reading text, mostly mist. Measures held at 34ch (hero line, 46ch at 20px on desktop), 40ch (use text), 44ch (steps), 60ch (rules intro) and 72ch (rules list).
-- **Body Small** (Mukta 500, 16px): the call line under the booking pill, the line asking for the location pin, facility detail lines (such as the kitchen's extra charge), and the footer.
+- **Body Small** (Mukta 500, 16px): the call line under the booking pill, the line asking for the location pin, facility detail lines (such as the nearby restaurant), and the footer.
 - **Item Title** (Mukta 700, 20px, 1.35): each rule's heading on the rules page; the chooser's trilingual heading uses the same weight and size at 1.45 (first line cream, the other two Mukta 500 in mist).
 - **Time** (Mukta 800, clamp(20px, 5.4vw, 28px), 1.2): the check-in and check-out times, over a Mukta 700 15px mist label.
 - **Action** (Mukta 800, 20px, 1): text inside marigold booking pills.
@@ -370,7 +370,7 @@ Real footage of this villa, silent.
 - **Behavior:** muted and looping, they play only while on screen and pause when they leave it. By the owner's decision they autoplay whatever the reduced-motion setting; tap, Space or Enter pauses or resumes, and a user pause sticks. If the browser refuses autoplay, its own play control shows.
 
 ### Facilities
-Three groups (pool and outdoors, indoors, comforts), each under a Title heading. Each item is a 26px cream line icon (1.6px stroke, round caps and joins) in a 28px column, 14px from a cream item name, with 9px vertical padding and a 1px wire divider between items (none after the last). An optional detail line sits under the name in Body Small mist, for facts such as the restaurant or the kitchen's extra charge.
+Three groups (pool and outdoors, indoors, comforts), each under a Title heading. Each item is a 26px cream line icon (1.6px stroke, round caps and joins) in a 28px column, 14px from a cream item name, with 9px vertical padding and a 1px wire divider between items (none after the last). An optional detail line sits under the name in Body Small mist, for facts such as the nearby restaurant.
 
 ### Guest Quotes
 Real Google reviews only (src/reviews.json), trimmed but never reworded; Hindi and Marathi pages say they are translations. A lead quote in the display face (clamp 28–44px, Kalam 700 for Devanagari) at 26ch, with marigold-2 quote marks, the opening one hanging into the gutter. The rest sit as Body text in cream, max 60ch, each above a 1px wire rule; two columns from 900px. Each caption is five 18px drawn stars in bulb and the reviewer's first name and initial in 16px bold mist. A closing line in Body Small mist names the source and links to the Google listing (link style).
