@@ -372,6 +372,9 @@ Real footage of this villa, silent.
 ### Facilities
 Three groups (pool and outdoors, indoors, comforts), each under a Title heading. Each item is a 26px cream line icon (1.6px stroke, round caps and joins) in a 28px column, 14px from a cream item name, with 9px vertical padding and a 1px wire divider between items (none after the last). An optional detail line sits under the name in Body Small mist, for facts such as the restaurant or the kitchen's extra charge.
 
+### Guest Quotes
+Real Google reviews only (src/reviews.json), trimmed but never reworded; Hindi and Marathi pages say they are translations. A lead quote in the display face (clamp 28–44px, Kalam 700 for Devanagari) at 26ch, with marigold-2 quote marks, the opening one hanging into the gutter. The rest sit as Body text in cream, max 60ch, each above a 1px wire rule; two columns from 900px. Each caption is five 18px drawn stars in bulb and the reviewer's first name and initial in 16px bold mist. A closing line in Body Small mist names the source and links to the Google listing (link style).
+
 ### Good to Know Box
 A small notice inside How to book: 1.5px wire border, 6px corners, 18px / 20px padding, no fill. Title Small heading in cream, three short facts as a list with 9px bulb dots, then a link (link style) to the rules page.
 

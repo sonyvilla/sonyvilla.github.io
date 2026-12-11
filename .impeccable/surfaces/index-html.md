@@ -42,6 +42,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Hero is a strip of four photos opening on the daytime pool (owner's choice), then the blue-lit pool, gazebo at dusk and lit path: swipe strip on phones, one row on desktop. The gallery keeps the two other night photos. Google Maps directions pass the main entrance and the turn point as waypoints (main entrance, owner checkpoint) so Google follows the same route as the drawn map. Time cards on the rules page are cream (Light Is Bulb Rule kept).
 
+- What guests say (user request, 2026-12-11): five real 5-star Google reviews pasted by the owner's family, between the gallery and How to book. One lead quote in the display face with hanging marigold quote marks, then four along 1px wire rules (two columns on desktop), each with five bulb-colored drawn stars and a first name plus initial. English is the reviewer's own wording, trimmed only; hi/mr are marked as translations. Data lives in src/reviews.json. Left out: a review that describes services the villa does not offer (breakfast, activities), a 4-star review, a possible family member's review, and two with heavy typos. No review or aggregateRating schema (Google treats self-serving reviews as ineligible). With six sections the page ends on the plain night, so the footer lifts to night-2.
+
 ## Unresolved
 
 - Hindi and Marathi copy needs a native speaker's check.

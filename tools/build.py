@@ -112,6 +112,26 @@ def gallery(lang, s, meta):
     return out + "  </section>\n"
 
 
+def reviews(lang, s):
+    """Guest quotes from src/reviews.json: one lead quote, then the rest. Real Google reviews only."""
+    p = os.path.join(SRC, "reviews.json")
+    if not os.path.exists(p):
+        return ""
+    r = json.loads(read(p))
+    star = icon("star", "i-star")
+    stars = f'<span class="stars" role="img" aria-label="{esc(s["said_stars"])}">{star * 5}</span>'
+
+    def quote_of(q, cls):
+        return (f'<figure class="{cls}"><blockquote><p>{esc(q.get(lang) or q["en"])}</p></blockquote>'
+                f'<figcaption>{stars}<span class="said-name">{esc(q["name"])}</span></figcaption></figure>')
+    lis = "".join(f"<li>{quote_of(q, 'said-q')}</li>" for q in r["list"])
+    return (f'  <section class="said" aria-labelledby="said-h">\n    <h2 id="said-h">{esc(s["said_h"])}</h2>\n'
+            f'    {quote_of(r["lead"], "said-lead")}\n'
+            f'    <ul class="said-list">{lis}</ul>\n'
+            f'    <p class="said-src">{esc(s["said_src"])} <a href="{esc(r["listing"])}">{esc(s["said_more"])}</a></p>\n'
+            f'  </section>\n')
+
+
 def route_map(s):
     p = os.path.join(SRC, "map", "map.json")
     if not os.path.exists(p):
@@ -225,6 +245,7 @@ def build():
             "@pin_href": esc(f"https://wa.me/{WA_NUMBER}?text={quote(s['pin_text'])}"),
             "@wa_icon": icon("whatsapp", "i-wa"), "@ig_icon": icon("instagram", "i-ig"),
             "@gallery": gallery(code, s, meta),
+            "@reviews": reviews(code, s),
             "@hero": hero(code, meta),
             "@head_script": HEAD_SCRIPT if code == "en" else "",
             "@chooser": chooser(*strands) if code == "en" else "",
